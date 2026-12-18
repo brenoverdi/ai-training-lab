@@ -1,5 +1,24 @@
 # AI Training Lab
 
+[Abrir o aplicativo](https://brenoverdi.github.io/ai-training-lab/) · [Acompanhar a coleta](https://github.com/brenoverdi/ai-training-lab/actions/workflows/pages.yml)
+
+Radar de trabalho remoto para residentes no Brasil. A seleção diária reúne até quatro oportunidades técnicas, duas microtarefas digitais e duas de casa e robótica. O catálogo também mostra ofertas globais, inscrições em programas e oportunidades que ainda exigem confirmação de país.
+
+## Atualização na nuvem
+
+O [workflow](.github/workflows/pages.yml) executa nos servidores do GitHub todos os dias às **06h17 UTC (03h17 de Brasília)**, a cada push em main e sob demanda. A execução pode entrar em fila. O computador do usuário pode permanecer desligado.
+
+1. O GitHub Actions prepara Python 3.13 em Linux, roda os testes e recupera o cache de data/boards.json. Se o cache expirou, a base versionada serve de ponto de partida.
+2. O comando `python -m app.publish` consulta Meridial, Welo Data, RWS, Mindy, TSMG, Appen, G2i, Anyone AI, Terac e Mercor. Normaliza os anúncios, remove duplicatas e combina os resultados com a curadoria do repositório.
+3. Uma fonte indisponível gera aviso. Os registros antigos ficam identificados e fora da seleção. Se nenhum painel entregar anúncios utilizáveis ou se os testes falharem, o fluxo interrompe a publicação e mantém a versão anterior.
+4. O GitHub Pages recebe apenas site/index.html. O job de publicação usa as permissões pages:write e id-token:write. Não há servidor permanente, token pessoal no projeto nem commit automático. A versão publicada pode ser mais recente que o HTML versionado.
+
+**Reexecutar** — Em Actions, escolha “Catálogo diário e GitHub Pages”, depois “Run workflow” na branch main. Confira os logs de collect e publish e compare a data no site com “Fontes e coleta”. Para reverter uma alteração, reverta o commit em main e acompanhe a nova publicação. Em repositórios públicos, o GitHub pode desativar rotinas agendadas após 60 dias sem atividade. Reative em Actions e rode manualmente se necessário.
+
+**Limite da automação** — A coleta automática cobre os dez painéis. As ofertas complementares de data/curated.json exigem revisão e envio ao GitHub para atualizar o site. O boletim do Codex é separado da publicação e não é necessário para o funcionamento do site. Favoritos da versão online ficam no navegador do visitante.
+
+## Versão local
+
 Abra [index.html](index.html) com dois cliques. O catálogo funciona offline. Links de candidatura exigem conexão. Favoritos usam armazenamento do navegador, dependem do caminho e podem desaparecer ao limpar dados ou se o anúncio sair do catálogo. Reabra ou recarregue a página após cada atualização.
 
 ## Operação
@@ -14,7 +33,7 @@ python -X utf8 -m app.main --offline
 
 A primeira instrução atualiza os painéis e reconstrói o HTML. A última recompila com os dados locais e preserva as datas de consulta. O horário da edição indica a geração do HTML. A janela de 48 horas usa o horário de cada fonte. Saída 2 indica falha parcial. Abra “Fontes e coleta” para identificar o painel. O cache mantém a data anterior e fica fora da seleção. Uma resposta válida vazia remove os resultados daquele painel.
 
-A rotina local do Codex “AI Training Lab · Melhores vagas do dia” roda diariamente às 09h de Berlim, pesquisa fontes adicionais e envia o boletim nesta conversa. Requer o ambiente local disponível e o perfil profissional autorizado. Clonar o Git não instala a automação. Para recuperação manual, execute os comandos acima. Para desfazer uma edição, compare o diff com o último commit e restaure somente os arquivos afetados após guardar alterações próprias.
+Para testar o fluxo de produção localmente, rode `python -m app.publish` e abra site/index.html. Para trabalhar sem internet, use a recompilação offline.
 
 ## Fontes e limites
 
