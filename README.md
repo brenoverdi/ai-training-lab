@@ -2,6 +2,8 @@
 
 [Abrir o aplicativo](https://brenoverdi.github.io/ai-training-lab/) · [Acompanhar a coleta](https://github.com/brenoverdi/ai-training-lab/actions/workflows/pages.yml)
 
+[ExtraIncomeJobs AI](https://brenoverdi.github.io/ai-training-lab/extra-income-jobs-ai/) reúne vagas de desenvolvimento, tradução, freelance e tarefas de IA. Os dois aplicativos têm catálogos próprios e são publicados pelo mesmo workflow. Veja a [documentação do ExtraIncomeJobs AI](extra-income-jobs-ai/README.md).
+
 Radar de trabalho remoto para residentes no Brasil. A seleção diária reúne até quatro oportunidades técnicas, duas microtarefas digitais e duas de casa e robótica. O catálogo também mostra ofertas globais, inscrições em programas e oportunidades que ainda exigem confirmação de país.
 
 ## Atualização na nuvem
@@ -11,7 +13,7 @@ O [workflow](.github/workflows/pages.yml) executa nos servidores do GitHub todos
 1. O GitHub Actions prepara Python 3.13 em Linux, roda os testes e recupera o cache de data/boards.json. Se o cache expirou, a base versionada serve de ponto de partida.
 2. O comando `python -m app.publish` consulta Meridial, Welo Data, RWS, Mindy, TSMG, Appen, G2i, Anyone AI, Terac e Mercor. Normaliza os anúncios, remove duplicatas e combina os resultados com a curadoria do repositório.
 3. Uma fonte indisponível gera aviso. Os registros antigos ficam identificados e fora da seleção. Se nenhum painel entregar anúncios utilizáveis ou se os testes falharem, o fluxo interrompe a publicação e mantém a versão anterior.
-4. O GitHub Pages recebe apenas site/index.html. O job de publicação usa as permissões pages:write e id-token:write. Não há servidor permanente, token pessoal no projeto nem commit automático. A versão publicada pode ser mais recente que o HTML versionado.
+4. O GitHub Pages recebe site/index.html para o AI Training Lab e os arquivos estáticos em site/extra-income-jobs-ai para o ExtraIncomeJobs AI. O job de publicação usa as permissões pages:write e id-token:write. Não há servidor permanente, token pessoal no projeto nem commit automático. A versão publicada pode ser mais recente que o HTML versionado.
 
 **Reexecutar** — Em Actions, escolha “Catálogo diário e GitHub Pages”, depois “Run workflow” na branch main. Confira os logs de collect e publish e compare a data no site com “Fontes e coleta”. Para reverter uma alteração, reverta o commit em main e acompanhe a nova publicação. Em repositórios públicos, o GitHub pode desativar rotinas agendadas após 60 dias sem atividade. Reative em Actions e rode manualmente se necessário.
 

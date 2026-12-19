@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExtraIncomeJobs AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="jobs.js"></script>
+  <script defer src="collected.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="shell mast"><a class="brand" href="#hoje"><span class="mark" aria-hidden="true">↗</span> ExtraIncomeJobs AI</a><nav aria-label="Páginas"><a href="#hoje">Hoje</a><a href="#explorar">Explorar</a><a href="#salvas">Salvas</a><a href="#candidaturas">Candidaturas</a></nav></div></header>
+  <main class="shell">
+    <section class="hero"><p class="eyebrow">OPORTUNIDADES REMOTAS · BRASIL</p><h1 id="page-title" tabindex="-1">Encontre trabalho que cabe na sua semana.</h1><p id="subtitle">Vagas de meio período, freelance e tarefas de IA, com requisitos e fonte de candidatura.</p></section>
+    <section aria-label="Catálogo">
+      <div id="filters" class="filters">
+        <label>Buscar<input id="search" type="search" placeholder="Cargo, empresa ou tecnologia"></label>
+        <label>Trilha<select id="track"><option value="">Todas</option><option value="part-time">Part-time e freelance</option><option value="ia">Tarefas de IA</option></select></label>
+        <label>Área<select id="activity"><option value="">Todas</option><option value="software">Software e automação</option><option value="translation">Tradução e localização</option><option value="other">Outras áreas</option></select></label>
+        <label>Carga semanal<select id="workload"><option value="">Qualquer</option><option value="up_to_20">Até 20 h/semana</option><option value="above_20">Acima de 20 h/semana</option><option value="per_project">Por entrega ou projeto</option><option value="uncertain">Carga a confirmar</option></select></label>
+        <label>Remuneração<select id="pay"><option value="">Qualquer</option><option value="known">Divulgada</option><option value="unknown">A consultar</option></select></label>
+        <label>Elegibilidade<select id="eligibility"><option value="">Todas</option><option value="br">Brasil indicado</option><option value="global">Global · a confirmar</option><option value="unknown">A verificar</option></select></label>
+      </div>
+      <p class="meta" id="status" role="status"></p>
+      <button id="clear-filters" type="button" class="clear-filters" hidden>Limpar filtros</button>
+      <div id="results" class="cards"></div>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="job-title"><button id="close" class="close" type="button" aria-label="Fechar detalhes">×</button><div id="detail-content"></div></dialog>
+  <footer class="shell"><details><summary>Fontes e última coleta</summary><ul id="source-list"></ul></details><p>Favoritos e candidaturas ficam neste navegador. Confira o anúncio na fonte antes de se candidatar.</p></footer>
+</body></html>

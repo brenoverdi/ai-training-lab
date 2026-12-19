@@ -16,7 +16,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m unittest discover -s tests -v
+      - name: Testar ExtraIncomeJobs AI
+        working-directory: extra-income-jobs-ai
+        run: python -m unittest discover -s tests -v
       - uses: actions/cache/restore@v4
         with:
           path: data/boards.json
@@ -32,6 +35,27 @@ jobs:
           restore-keys: boards-v1-
       - name: Coletar, validar e preparar o site
         run: python -m app.publish
+      - uses: actions/cache/restore@v4
+        with:
+          path: extra-income-jobs-ai/data/boards.json
+          key: extra-income-boards-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: extra-income-boards-v1-
+      - name: Coletar e validar ExtraIncomeJobs AI
+        working-directory: extra-income-jobs-ai
+        env:
+          JOBS_IMAP_HOST: ${{ secrets.JOBS_IMAP_HOST }}
+          JOBS_IMAP_USER: ${{ secrets.JOBS_IMAP_USER }}
+          JOBS_IMAP_PASSWORD: ${{ secrets.JOBS_IMAP_PASSWORD }}
+          JOBS_PUBLISH_ALERTS: ${{ vars.JOBS_PUBLISH_ALERTS }}
+        run: python -m app.main --pages
+      - name: Adicionar ExtraIncomeJobs AI ao artefato
+        run: |
+          mkdir -p site/extra-income-jobs-ai
+          cp -a extra-income-jobs-ai/site/. site/extra-income-jobs-ai/
+      - uses: actions/cache/save@v4
+        with:
+          path: extra-income-jobs-ai/data/boards.json
+          key: extra-income-boards-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/cache/save@v4
         with:
           path: data/boards.json
